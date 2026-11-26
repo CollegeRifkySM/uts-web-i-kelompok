@@ -1,0 +1,79 @@
+:root {
+  --hijau-tua: #2f5d3a;
+  --hijau-muda: #e6efe3;
+  --cokelat: #6f4e37;
+  --cokelat-muda: #c8a27a;
+  --krem: #faf6f0;
+  --sukses: #2e7d32;
+  --gagal: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--krem);
+  color: #333;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.kartu {
+  background: white;
+  border: 1px solid var(--cokelat-muda);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.konten {
+  display: flex;
+  gap: 24px;
+}
+
+.konten > * {
+  flex: 1;
+}
+
+.tabel-wrap {
+  overflow-x: auto;
+}
+
+.pesan {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 4px;
+  display: none;
+}
+
+.pesan.sukses {
+  display: block;
+  background: #e8f5e9;
+  color: var(--sukses);
+}
+
+.pesan.gagal {
+  display: block;
+  background: #ffebee;
+  color: var(--gagal);
+}
+
+/* TODO Alinda (B2a, B2b): header, nav (flexbox), footer */
+
+/* TODO Alinda (B2c): form (label, input, textarea, button) */
+
+/* TODO Alinda (B2c): tabel (table, th, td, baris selang-seling), #inputCari */
+
+/* TODO Syifa (B2e): .grafik-box */
+
+/* TODO Syifa (B2d): responsive */
+@media (max-width: 768px) {
+
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi Petani Kopi Giri Mekar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    TODO Fitri (B1a, B1b):
+    <header> berisi <h1> "Sistem Informasi Petani Kopi Giri Mekar"
+    <nav> berisi <ul> dengan 4 link:
+      Beranda      -> href="#beranda"
+      Data Petani  -> href="#data-petani"
+      Data Panen   -> href="#data-panen"
+      Kontak       -> href="#kontak"
+  -->
+
+  <main class="container">
+
+    <section id="beranda" class="kartu">
+      <h2>Beranda</h2>
+      <!-- TODO Fitri: paragraf singkat tentang Kelompok Petani Giri Mekar Senang -->
+    </section>
+
+    <section id="data-petani" class="kartu">
+      <h2>Data Petani</h2>
+
+      <div class="konten">
+        <div>
+          <h3>Input Data Petani</h3>
+          <!--
+            TODO Fitri (B1c): <form id="formPetani">
+              label + input id="namaPetani"   type="text"
+              label + input id="idPetani"     type="text"   (NIK / ID Petani)
+              label + textarea id="alamat"
+              label + input id="luasLahan"    type="number" step="0.01" min="0"  (hektare)
+              <button type="submit" id="btnSimpan">Simpan</button>
+          -->
+
+          <div id="pesan" class="pesan"></div>
+        </div>
+
+        <div>
+          <h3>Daftar Petani</h3>
+          <!-- TODO Fitri: <input type="text" id="inputCari" placeholder="Cari nama petani..."> -->
+
+          <div class="tabel-wrap">
+            <!--
+              TODO Fitri (B1d): <table id="tabelPetani">
+                <thead>: No | ID Petani | Nama Petani | Alamat | Luas Lahan (ha)
+                <tbody id="tbodyPetani"></tbody>   (biarkan kosong, diisi JavaScript)
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-panen" class="kartu">
+      <h2>Data Panen</h2>
+      <!--
+        TODO Syifa (B2e): dua grafik
+          <div class="grafik-box"><canvas id="grafikLahan"></canvas></div>
+          <div class="grafik-box"><canvas id="grafikPanen"></canvas></div>
+      -->
+    </section>
+
+    <section id="kontak" class="kartu">
+      <h2>Kontak</h2>
+      <!-- TODO Fitri: alamat, nomor telepon, email kelompok tani -->
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Kelompok Petani Giri Mekar Senang</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
