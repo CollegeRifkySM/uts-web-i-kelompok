@@ -28,9 +28,9 @@ body {
 .kartu {
   background: white;
   border: 1px solid var(--cokelat-muda);
-  border-radius: 8px;
-  padding: 20px;
-  margin-bottom: 24px;
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 26px;
 }
 
 .konten {
@@ -65,11 +65,178 @@ body {
   color: var(--gagal);
 }
 
-/* TODO Alinda (B2a, B2b): header, nav (flexbox), footer */
 
-/* TODO Alinda (B2c): form (label, input, textarea, button) */
+/* Header */
+header {
+  background: var(--hijau-tua);
+  color: var(--krem);
+  padding: 32px 20px;
+  text-align: center;
+}
 
-/* TODO Alinda (B2c): tabel (table, th, td, baris selang-seling), #inputCari */
+header h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Navigasi */
+nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li a {
+  display: block;
+  color: var(--krem);
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  background: var(--cokelat);
+}
+
+.kartu h2 {
+  color: var(--hijau-tua);
+  font-size: 22px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--hijau-muda);
+}
+
+.konten h3 {
+  color: var(--cokelat);
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Footer */
+footer {
+  background: var(--hijau-tua);
+  color: var(--krem);
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+form label {
+  font-weight: 600;
+  color: var(--cokelat);
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--cokelat-muda);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--krem);
+  outline: none;
+  transition: 0.3s;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: var(--hijau-tua);
+}
+
+form textarea {
+  resize: vertical;
+}
+
+form button {
+  background: var(--hijau-tua);
+  color: var(--krem);
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 12px;
+}
+
+form button:hover {
+  background: var(--cokelat);
+}
+
+/* Tabel */
+#tabelPetani {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+#tabelPetani th {
+  background: var(--hijau-tua);
+  color: var(--krem);
+  padding: 15px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#tabelPetani td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--cokelat-muda);
+}
+
+#tabelPetani tbody tr:nth-child(even) {
+  background: var(--hijau-muda);
+}
+
+#tabelPetani tbody tr:nth-child(odd) {
+  background: var(--krem);
+}
+
+#tabelPetani tbody tr:hover {
+  background: var(--hijau-muda);
+}
+
+/* Cari data */
+#inputCari {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--cokelat-muda);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  margin-top: 8px;
+  background: var(--krem);
+  transition: 0.3s;
+}
+
+#inputCari:focus {
+  border-color: var(--hijau-tua);
+}
+
 
 /* TODO Syifa (B2e): .grafik-box */
 
