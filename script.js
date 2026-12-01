@@ -6,6 +6,8 @@ const inputCari = document.getElementById('inputCari');
 const pesan = document.getElementById('pesan');
 
 let dataPetani = [];
+let chartLahanInstance = null;
+let chartPanenInstance = null;
 
 function tampilkanPesan(teks, tipe = 'sukses') {
   if (!pesan) return;
@@ -126,6 +128,7 @@ async function simpanData(event) {
       tampilkanPesan(hasil.pesan, 'sukses');
       form.reset();
       muatData();
+      initGrafik();
     } else {
       tampilkanPesan(hasil.pesan, 'gagal');
     }
@@ -202,24 +205,41 @@ function cariData() {
   muatData(inputCari.value.trim());
 }
 
-function initGrafik() {
+async function initGrafik() {
   const canvasLahan = document.getElementById("grafikLahan");
   const canvasPanen = document.getElementById("grafikPanen");
-  if (!canvasLahan || !canvasPanen) return;
+  if (!canvasLahan || !canvasPanen || typeof Chart === "undefined") return;
+
+  let data;
+  try {
+    const res = await fetch("backend/grafik.php");
+    if (!res.ok) return;
+    data = await res.json();
+    if (!data || !data.status) return;
+  } catch (err) {
+    console.error("Gagal memuat data grafik:", err);
+    return;
+  }
+
+  const dataLahan = Array.isArray(data.lahan) ? data.lahan : [];
+  const dataPanen = Array.isArray(data.panen) ? data.panen : [];
 
   // Warna sesuai tema (hijau & cokelat)
   const hijau = "#2f5d3a";
   const cokelat = "#6f4e37";
 
-  // Data dummy: luas lahan per petani (hektare)
-  new Chart(canvasLahan, {
+  if (chartLahanInstance) {
+    chartLahanInstance.destroy();
+  }
+  // Data luas lahan per petani (hektare)
+  chartLahanInstance = new Chart(canvasLahan, {
     type: "bar",
     data: {
-      labels: ["Pak Asep", "Bu Entin", "Pak Dedi", "Bu Siti", "Pak Ujang"],
+      labels: dataLahan.map((item) => item.nama),
       datasets: [
         {
           label: "Luas Lahan (ha)",
-          data: [1.5, 2.0, 0.8, 1.2, 2.5],
+          data: dataLahan.map((item) => Number(item.luas_lahan)),
           backgroundColor: hijau,
         },
       ],
@@ -231,15 +251,18 @@ function initGrafik() {
     },
   });
 
-  // Data dummy: hasil panen kopi per bulan (kg)
-  new Chart(canvasPanen, {
+  if (chartPanenInstance) {
+    chartPanenInstance.destroy();
+  }
+  // Data hasil panen kopi per bulan (kg)
+  chartPanenInstance = new Chart(canvasPanen, {
     type: "line",
     data: {
-      labels: ["Mei", "Jun", "Jul", "Agu", "Sep", "Okt"],
+      labels: dataPanen.map((item) => item.bulan),
       datasets: [
         {
           label: "Hasil Panen (kg)",
-          data: [120, 250, 400, 380, 300, 180],
+          data: dataPanen.map((item) => Number(item.total_kg)),
           borderColor: cokelat,
           backgroundColor: cokelat,
           tension: 0.3,
@@ -257,5 +280,7 @@ function initGrafik() {
 if (form) form.addEventListener('submit', simpanData);
 if (inputCari) inputCari.addEventListener('input', cariData);
 
-muatData();
-initGrafik();
+document.addEventListener('DOMContentLoaded', () => {
+  muatData();
+  initGrafik();
+});
