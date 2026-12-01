@@ -203,7 +203,55 @@ function cariData() {
 }
 
 function initGrafik() {
-  // TODO Syifa (B2e): new Chart untuk #grafikLahan dan #grafikPanen
+  const canvasLahan = document.getElementById("grafikLahan");
+  const canvasPanen = document.getElementById("grafikPanen");
+  if (!canvasLahan || !canvasPanen) return;
+
+  // Warna sesuai tema (hijau & cokelat)
+  const hijau = "#2f5d3a";
+  const cokelat = "#6f4e37";
+
+  // Data dummy: luas lahan per petani (hektare)
+  new Chart(canvasLahan, {
+    type: "bar",
+    data: {
+      labels: ["Pak Asep", "Bu Entin", "Pak Dedi", "Bu Siti", "Pak Ujang"],
+      datasets: [
+        {
+          label: "Luas Lahan (ha)",
+          data: [1.5, 2.0, 0.8, 1.2, 2.5],
+          backgroundColor: hijau,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true } },
+    },
+  });
+
+  // Data dummy: hasil panen kopi per bulan (kg)
+  new Chart(canvasPanen, {
+    type: "line",
+    data: {
+      labels: ["Mei", "Jun", "Jul", "Agu", "Sep", "Okt"],
+      datasets: [
+        {
+          label: "Hasil Panen (kg)",
+          data: [120, 250, 400, 380, 300, 180],
+          borderColor: cokelat,
+          backgroundColor: cokelat,
+          tension: 0.3,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true } },
+    },
+  });
 }
 
 if (form) form.addEventListener('submit', simpanData);

@@ -237,10 +237,35 @@ form button:hover {
   border-color: var(--hijau-tua);
 }
 
-
 /* TODO Syifa (B2e): .grafik-box */
-
-/* TODO Syifa (B2d): responsive */
-@media (max-width: 768px) {
-
+/* Grafik (B2e) */
+.grafik-box {
+  position: relative;
+  height: 320px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--krem);
+  border: 1px solid var(--cokelat-muda);
+  border-radius: 10px;
 }
+
+/* Responsive (B2d) */
+@media (max-width: 768px) {
+  .konten {
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+
+  .grafik-box {
+    height: 260px;
+  }
+}
+
