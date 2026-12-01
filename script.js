@@ -14,14 +14,38 @@ function tampilkanPesan(teks, tipe = 'sukses') {
   setTimeout(() => (pesan.className = 'pesan'), 3000);
 }
 
+function buatTombolAksi(teks, warnaBg, onClick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = teks;
+  btn.style.background = warnaBg;
+  btn.style.color = 'var(--krem)';
+  btn.style.border = 'none';
+  btn.style.padding = '6px 10px';
+  btn.style.borderRadius = '6px';
+  btn.style.fontSize = '12px';
+  btn.style.fontWeight = '600';
+  btn.style.cursor = 'pointer';
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+
 function renderTabel(data) {
   if (!tbody) return;
   tbody.textContent = '';
 
+  const theadRow = document.querySelector('#tabelPetani thead tr');
+  if (theadRow && !theadRow.querySelector('th[data-aksi]')) {
+    const thAksi = document.createElement('th');
+    thAksi.dataset.aksi = 'true';
+    thAksi.textContent = 'Aksi';
+    theadRow.appendChild(thAksi);
+  }
+
   if (data.length === 0) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
-    td.colSpan = 5;
+    td.colSpan = theadRow ? theadRow.children.length : 6;
     td.textContent = 'Belum ada data';
     tr.appendChild(td);
     tbody.appendChild(tr);
@@ -36,6 +60,16 @@ function renderTabel(data) {
       td.textContent = nilai ?? '';
       tr.appendChild(td);
     });
+
+    const tdAksi = document.createElement('td');
+    const wrapAksi = document.createElement('div');
+    wrapAksi.style.display = 'flex';
+    wrapAksi.style.gap = '6px';
+    wrapAksi.appendChild(buatTombolAksi('Edit', 'var(--cokelat)', () => editData(petani)));
+    wrapAksi.appendChild(buatTombolAksi('Hapus', 'var(--gagal)', () => hapusData(petani.id, petani.nama)));
+    tdAksi.appendChild(wrapAksi);
+    tr.appendChild(tdAksi);
+
     tbody.appendChild(tr);
   });
 }
@@ -100,8 +134,72 @@ async function simpanData(event) {
   }
 }
 
+async function kirimPerubahan(url, opsi) {
+  try {
+    const res = await fetch(url, opsi);
+    const hasil = await res.json();
+
+    if (hasil.status) {
+      tampilkanPesan(hasil.pesan, 'sukses');
+      muatData(inputCari ? inputCari.value.trim() : '');
+      if (typeof initGrafik === 'function') initGrafik();
+    } else {
+      tampilkanPesan(hasil.pesan, 'gagal');
+    }
+  } catch (err) {
+    tampilkanPesan('Tidak dapat terhubung ke server', 'gagal');
+  }
+}
+
+async function editData(petani) {
+  const namaBaru = prompt('Edit Nama Petani:', petani.nama ?? '');
+  if (namaBaru === null) return;
+
+  const idPetaniBaru = prompt('Edit NIK / ID Petani:', petani.id_petani ?? '');
+  if (idPetaniBaru === null) return;
+
+  const alamatBaru = prompt('Edit Alamat:', petani.alamat ?? '');
+  if (alamatBaru === null) return;
+
+  const luasLahanBaru = prompt('Edit Luas Lahan (hektare):', String(petani.luas_lahan ?? 0));
+  if (luasLahanBaru === null) return;
+
+  const nama = namaBaru.trim();
+  const idPetani = idPetaniBaru.trim();
+  const alamat = alamatBaru.trim();
+  const luasTeks = luasLahanBaru.trim();
+  const luasAngka = luasTeks === '' ? 0 : Number(luasTeks);
+
+  if (!validasi(nama, idPetani)) return;
+  if (Number.isNaN(luasAngka) || luasAngka < 0) {
+    tampilkanPesan('Luas lahan harus berupa angka minimal 0', 'gagal');
+    return;
+  }
+
+  await kirimPerubahan(API_URL, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      id: petani.id,
+      id_petani: idPetani,
+      nama: nama,
+      alamat: alamat,
+      luas_lahan: luasAngka,
+    }),
+  });
+}
+
+async function hapusData(id, nama) {
+  if (!confirm(`Yakin ingin menghapus data petani "${nama}"?`)) return;
+
+  await kirimPerubahan(`${API_URL}?id=${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+}
+
 function cariData() {
-  // TODO (B3d): filter berdasarkan nama (bisa lokal dari dataPetani atau panggil muatData)
+  if (!inputCari) return;
+  muatData(inputCari.value.trim());
 }
 
 function initGrafik() {
